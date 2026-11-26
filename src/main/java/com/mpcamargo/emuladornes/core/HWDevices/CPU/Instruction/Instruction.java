@@ -11,6 +11,7 @@ import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Increment.I
 import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Increment.INY;
 import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Jump.JMP_ABSOLUTE;
 import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Jump.JMP_ABSOLUTE_INDIRECT;
+import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Load.LDA_ABSOLUTE;
 import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Load.LDA_IMMEDIATE;
 import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Load.LDX_IMMEDIATE;
 import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Load.LDY_IMMEDIATE;
@@ -177,7 +178,7 @@ public enum Instruction {
     LDA_IMMEDIATE( 0xA9, AddressingMode.IMMEDIATE, 2, 2, ExtraCycleCondition.NONE, new LDA_IMMEDIATE()),
     TAX( 0xAA, AddressingMode.IMPLIED, 1, 2, ExtraCycleCondition.NONE, new TAX()),
     LDY_ABSOLUTE( 0xAC, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE),
-    LDA_ABSOLUTE( 0xAD, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE),
+    LDA_ABSOLUTE( 0xAD, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE, new LDA_ABSOLUTE()),
     LDX_ABSOLUTE( 0xAE, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE),
     LAX_ABSOLUTE_ILLEGAL( 0xAF, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE, true),
 
