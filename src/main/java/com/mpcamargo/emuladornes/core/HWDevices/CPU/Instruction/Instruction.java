@@ -174,7 +174,7 @@ public enum Instruction {
     TAY( 0xA8, AddressingMode.IMPLIED, 1, 2, ExtraCycleCondition.NONE, new TAY()),
     LDA_IMMEDIATE( 0xA9, AddressingMode.IMMEDIATE, 2, 2, ExtraCycleCondition.NONE, new LDA_IMMEDIATE()),
     TAX( 0xAA, AddressingMode.IMPLIED, 1, 2, ExtraCycleCondition.NONE, new TAX()),
-    LDY_ABSOLUTE( 0xAC, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE),
+    LDY_ABSOLUTE( 0xAC, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE, new LDY_ABSOLUTE()),
     LDA_ABSOLUTE( 0xAD, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE, new LDA_ABSOLUTE()),
     LDX_ABSOLUTE( 0xAE, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE, new LDX_ABSOLUTE()),
     LAX_ABSOLUTE_ILLEGAL( 0xAF, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE, true),
