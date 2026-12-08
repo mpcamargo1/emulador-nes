@@ -169,7 +169,7 @@ public enum Instruction {
     LAX_INDIRECT_X_ILLEGAL( 0xA3, AddressingMode.INDIRECT_X, 2, 6, ExtraCycleCondition.NONE, true),
     LDY_ZEROPAGE( 0xA4, AddressingMode.ZEROPAGE, 2, 3, ExtraCycleCondition.NONE, new LDY_ZEROPAGE()),
     LDA_ZEROPAGE( 0xA5, AddressingMode.ZEROPAGE, 2, 3, ExtraCycleCondition.NONE),
-    LDX_ZEROPAGE( 0xA6, AddressingMode.ZEROPAGE, 2, 3, ExtraCycleCondition.NONE),
+    LDX_ZEROPAGE( 0xA6, AddressingMode.ZEROPAGE, 2, 3, ExtraCycleCondition.NONE, new LDX_ZEROPAGE()),
     LAX_ZEROPAGE_ILLEGAL( 0xA7, AddressingMode.ZEROPAGE, 2, 3, ExtraCycleCondition.NONE, true),
     TAY( 0xA8, AddressingMode.IMPLIED, 1, 2, ExtraCycleCondition.NONE, new TAY()),
     LDA_IMMEDIATE( 0xA9, AddressingMode.IMMEDIATE, 2, 2, ExtraCycleCondition.NONE, new LDA_IMMEDIATE()),
