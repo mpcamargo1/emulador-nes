@@ -192,8 +192,8 @@ public enum Instruction {
     LDA_ABSOLUTE_Y( 0xB9, AddressingMode.ABSOLUTE_Y, 3, 4, ExtraCycleCondition.PageBoundaryCrossed),
     TSX( 0xBA, AddressingMode.IMPLIED, 1, 2, ExtraCycleCondition.NONE, new TSX()),
     LDY_ABSOLUTE_X( 0xBC, AddressingMode.ABSOLUTE_X, 3, 4, ExtraCycleCondition.PageBoundaryCrossed),
-    LDA_ABSOLUTE_X( 0xBD, AddressingMode.ABSOLUTE_X, 3, 4, ExtraCycleCondition.PageBoundaryCrossed),
     LDX_ABSOLUTE_Y( 0xBE, AddressingMode.ABSOLUTE_Y, 3, 4, ExtraCycleCondition.PageBoundaryCrossed),
+    LDA_ABSOLUTE_X( 0xBD, AddressingMode.ABSOLUTE_X, 3, 4, ExtraCycleCondition.PageBoundaryCrossed, new LDA_ABSOLUTE_X()),
     LAX_ABSOLUTE_Y_ILLEGAL( 0xBF, AddressingMode.ABSOLUTE_Y, 3, 4, ExtraCycleCondition.PageBoundaryCrossed, true),
 
     // -------------------------------------------------------------------------------------------------------------- //
