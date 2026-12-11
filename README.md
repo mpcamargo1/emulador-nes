@@ -22,6 +22,63 @@ Um emulador do **Nintendo Entertainment System (NES)** desenvolvido em Java do z
 
 ---
 
+## 📁 Estrutura do Projeto
+
+```text
+emulador-nes/
+├── pom.xml                                  # Configuração Maven e dependências (JavaFX, JUnit 5)
+└── src/main/
+    ├── java/
+    │   ├── module-info.java                 # Definição do módulo Java
+    │   └── com/mpcamargo/emuladornes/
+    │       ├── constants/
+    │       │   └── NESConstants.java        # Constantes globais (memória, resolução 256x240, máscaras)
+    │       ├── gui/app/
+    │       │   ├── NESApplication.java      # Ponto de entrada JavaFX e loop principal
+    │       │   └── NESController.java       # Controlador FXML e renderização no Canvas
+    │       └── core/
+    │           ├── Bus.java                 # Barramento de memória (64 KB, RAM e espelhamento)
+    │           ├── NES/
+    │           │   └── NES.java             # Orquestração entre CPU e PPU
+    │           └── HWDevices/
+    │               ├── Clockable/
+    │               │   └── Clockable.java   # Interface para dispositivos sincronizados por clock
+    │               ├── PPU/
+    │               │   └── PPU.java         # Picture Processing Unit (Ricoh 2C02)
+    │               └── CPU/
+    │                   ├── CPU.java         # Núcleo do processador 6502/2A03 e ciclo fetch/execute
+    │                   ├── Decoder/
+    │                   │   └── Decoder.java # Decodificação de opcodes para instruções
+    │                   ├── Flag/
+    │                   │   └── Flag.java    # Flags do registrador de status (P)
+    │                   ├── Registers/       # Registradores internos (Register, A, X, Y)
+    │                   ├── Stack/
+    │                   │   └── Stack.java   # Pilha do sistema ($0100–$01FF)
+    │                   ├── Helper/          # Helpers de acesso (Bus, Flag, Register, Stack)
+    │                   └── Instruction/
+    │                       ├── Instruction.java           # Tabela de opcodes, modos e ciclos
+    │                       ├── AddressingMode.java        # Modos de endereçamento do 6502
+    │                       ├── ExtraCycleCondition.java   # Condições de ciclos extras
+    │                       ├── Parameters.java            # Metadados de cada instrução
+    │                       ├── ExecutableInstruction.java # Contrato de execução das instruções
+    │                       └── Impl/                      # Implementações agrupadas por categoria
+    │                           ├── Branch/                # Desvios condicionais (BEQ, BNE, BPL, BMI, BCC, BCS, BVC, BVS)
+    │                           ├── Compare/               # Comparações (CMP)
+    │                           ├── Decrement/             # Decremento (DEX, DEY)
+    │                           ├── Flag/                  # Controle de flags (CLC, SEC, CLI, SEI, CLV, CLD, SED)
+    │                           ├── Increment/             # Incremento (INX, INY, INC)
+    │                           ├── Jump/                  # Saltos (JMP)
+    │                           ├── Load/                  # Carga em registradores (LDA, LDX, LDY)
+    │                           ├── Register/              # Transferências entre registradores (TAX, TXA, TAY, TYA, TSX, TXS)
+    │                           ├── Store/                 # Escrita em memória (STA)
+    │                           ├── BRK.java               # Interrupção por software
+    │                           └── NOP.java               # Sem operação
+    └── resources/com/mpcamargo/emuladornes/
+        └── nes-view.fxml                    # Layout da interface gráfica JavaFX
+```
+
+---
+
 ## 🚀 Status do Projeto e Roadmap
 
 ### Fase 1: Fundação e Estrutura ✅
