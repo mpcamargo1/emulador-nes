@@ -13,6 +13,7 @@ import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Jump.JMP_AB
 import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Jump.JMP_ABSOLUTE_INDIRECT;
 import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Load.*;
 import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Register.*;
+import com.mpcamargo.emuladornes.core.HWDevices.CPU.Instruction.Impl.Store.*;
 
 public enum Instruction {
 
@@ -143,7 +144,7 @@ public enum Instruction {
     NOP_IMMEDIATE_NOEXTRACYCLE_ILLEGAL( 0x89, AddressingMode.IMMEDIATE, 2, 2, ExtraCycleCondition.NONE, true),
     TXA( 0x8A, AddressingMode.IMPLIED, 1, 2, ExtraCycleCondition.NONE, new TXA()),
     STY_ABSOLUTE( 0x8C, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE),
-    STA_ABSOLUTE( 0x8D, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE),
+    STA_ABSOLUTE( 0x8D, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE, new STA_ABSOLUTE()),
     STX_ABSOLUTE( 0x8E, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE),
     SAX_ABSOLUTE_1( 0x8F, AddressingMode.ABSOLUTE, 3, 4, ExtraCycleCondition.NONE, true),
 
