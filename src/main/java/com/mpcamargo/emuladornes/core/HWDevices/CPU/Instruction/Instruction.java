@@ -164,7 +164,7 @@ public enum Instruction {
     // -------------------------------------------------------------------------------------------------------------- //
 
     LDY_IMMEDIATE( 0xA0, AddressingMode.IMMEDIATE, 2, 2, ExtraCycleCondition.NONE, new LDY_IMMEDIATE()),
-    LDA_INDIRECT_X( 0xA1, AddressingMode.INDIRECT_X, 2, 6, ExtraCycleCondition.NONE),
+    LDA_INDIRECT_X( 0xA1, AddressingMode.INDIRECT_X, 2, 6, ExtraCycleCondition.NONE, new LDA_INDIRECT_X()),
     LDX_IMMEDIATE( 0xA2, AddressingMode.IMMEDIATE, 2, 2, ExtraCycleCondition.NONE, new LDX_IMMEDIATE()),
     LAX_INDIRECT_X_ILLEGAL( 0xA3, AddressingMode.INDIRECT_X, 2, 6, ExtraCycleCondition.NONE, true),
     LDY_ZEROPAGE( 0xA4, AddressingMode.ZEROPAGE, 2, 3, ExtraCycleCondition.NONE, new LDY_ZEROPAGE()),
