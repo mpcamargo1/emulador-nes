@@ -160,7 +160,7 @@ public enum Instruction {
     TYA( 0x98, AddressingMode.IMPLIED, 1, 2, ExtraCycleCondition.NONE, new TYA()),
     STA_ABSOLUTE_Y( 0x99, AddressingMode.ABSOLUTE_Y, 3, 5, ExtraCycleCondition.NONE),
     TXS( 0x9A, AddressingMode.IMPLIED, 1, 2, ExtraCycleCondition.NONE, new TXS()),
-    STA_ABSOLUTE_X( 0x9D, AddressingMode.ABSOLUTE_X, 3, 5, ExtraCycleCondition.NONE),
+    STA_ABSOLUTE_X( 0x9D, AddressingMode.ABSOLUTE_X, 3, 5, ExtraCycleCondition.NONE, new STA_ABSOLUTE_X()),
 
     // -------------------------------------------------------------------------------------------------------------- //
 
