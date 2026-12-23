@@ -134,7 +134,7 @@ public enum Instruction {
     // -------------------------------------------------------------------------------------------------------------- //
 
     NOP_IMMEDIATE_ILLEGAL( 0x80, AddressingMode.IMMEDIATE, 2, 2, ExtraCycleCondition.NONE, true),
-    STA_INDIRECT_X( 0x81, AddressingMode.INDIRECT_X, 2, 6, ExtraCycleCondition.NONE),
+    STA_INDIRECT_X( 0x81, AddressingMode.INDIRECT_X, 2, 6, ExtraCycleCondition.NONE, new STA_INDIRECT_X()),
     SAX_INDIRECT_X_ILLEGAL( 0x83, AddressingMode.INDIRECT_X, 2, 6, ExtraCycleCondition.NONE, true),
     STY_ZEROPAGE( 0x84, AddressingMode.ZEROPAGE, 2, 3, ExtraCycleCondition.NONE),
     STA_ZEROPAGE( 0x85, AddressingMode.ZEROPAGE, 2, 3, ExtraCycleCondition.NONE),
